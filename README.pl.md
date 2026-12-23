@@ -1,7 +1,7 @@
 # No Flame & Smoke
 
-**Wersja:** 1.2.2
-**Minecraft:** 26.1.2 – 26.3
+**Wersja:** 1.2.3
+**Minecraft:** 26.4.1
 **Loader:** Fabric
 **Środowisko:** tylko klient
 **Licencja:** MIT
@@ -42,26 +42,22 @@ No Flame & Smoke pozwala niezależnie ukrywać cząsteczki płomienia i dymu emi
 
 ## Obsługiwane wersje Minecrafta
 
-Ten sam plik JAR No Flame & Smoke 1.2.2 obsługuje:
-
-* Minecraft 26.1.2
-* Minecraft 26.2
-* Minecraft 26.3
+Wersja 1.2.3 obsługuje Minecraft 26.4.1. Dla Minecraft 26.1.2, 26.2 i 26.3 użyj wersji 1.2.2.
 
 ## Instalacja
 
 Wymagane:
 
-* Fabric Loader 0.19.3 lub nowszy
+* Fabric Loader 0.20.1 lub nowszy
 * Fabric API
 
 Opcjonalnie:
 
-* Mod Menu — umożliwia otwarcie konfiguracji bezpośrednio z listy modów.
+* Mod Menu 22.0.0-rc.3 lub nowszy — umożliwia otwarcie konfiguracji bezpośrednio z listy modów.
 
 Umieść plik:
 
-`noflamesmoke-1.2.2.jar`
+`noflamesmoke-1.2.3.jar`
 
 w katalogu:
 

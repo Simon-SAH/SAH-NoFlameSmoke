@@ -1,10 +1,10 @@
 {
   "nfs.title": "No Flame & Smoke",
   "nfs.button.apply": "Zastosuj do wszystkich",
-  "nfs.button.restore": "Przywróć vanillę",
+  "nfs.button.restore": "Przywróć domyślne",
   "nfs.button.done": "Gotowe",
-  "nfs.on": "ON",
-  "nfs.off": "OFF",
+  "nfs.on": "Wł.",
+  "nfs.off": "Wył.",
 
   "nfs.column.flame": "Płomień",
   "nfs.column.smoke": "Dym",
@@ -20,5 +20,12 @@
   "nfs.block.smoker": "Wędzarnia",
   "nfs.block.blast_furnace": "Piec hutniczy",
   "nfs.block.copper_torch": "Miedziana pochodnia",
-  "nfs.block.wall_copper_torch": "Miedziana pochodnia (ścienna)"
+  "nfs.block.wall_copper_torch": "Miedziana pochodnia (ścienna)",
+
+  "modmenu.descriptionTranslation.noflamesmoke": "Pozwala włączać i wyłączać cząsteczki płomienia i dymu z pochodni, świec i pieców.",
+  "nfs.button.save": "Zapisz i wyjdź",
+  "nfs.toggle.all_flames": "Wszystkie płomienie: %s",
+  "nfs.toggle.all_smoke": "Cały dym: %s",
+  "nfs.toggle.flame": "Płomień: %s",
+  "nfs.toggle.smoke": "Dym: %s"
 }

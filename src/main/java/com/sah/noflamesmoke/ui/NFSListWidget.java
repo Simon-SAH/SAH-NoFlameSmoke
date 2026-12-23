@@ -1,8 +1,8 @@
 package com.sah.noflamesmoke.ui;
 
-import com.sah.noflamesmoke.config.ConfigManager;
 import com.sah.noflamesmoke.config.NFSConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -28,28 +28,27 @@ public class NFSListWidget extends ContainerObjectSelectionList<NFSListWidget.En
 
     @Override
     public int getRowWidth() {
-        return 500;
+        return Math.min(500, this.getWidth() - 16);
     }
 
     @Override
     protected int scrollBarX() {
-        return this.getX() + 570;
+        return this.getX() + Math.min(this.getWidth() / 2 + 190, this.getWidth() - 8);
     }
 
     public static class EntryData {
 
         public final String key;
-        public final String label;
+        public final Component label;
 
         public final NFSConfig.Toggle toggle;
 
         public EntryData(
                 String key,
-                String label,
                 NFSConfig.Toggle toggle
         ) {
             this.key = key;
-            this.label = label;
+            this.label = Component.translatable("nfs.block." + key);
             this.toggle = toggle;
         }
     }
@@ -60,59 +59,56 @@ public class NFSListWidget extends ContainerObjectSelectionList<NFSListWidget.En
         private final net.minecraft.client.gui.components.Button flameButton;
         private final net.minecraft.client.gui.components.Button smokeButton;
 
-        private static String enabledDisabled(boolean disabled) {return disabled ? "OFF" : "ON";}
-
         public Entry(EntryData data) {
 
             this.data = data;
 
             this.flameButton =
                     net.minecraft.client.gui.components.Button.builder(
-                            Component.literal("Flame: " + enabledDisabled(data.toggle.flame)),
+                            NFSConfigScreen.toggleLabel("nfs.toggle.flame", data.toggle.flame),
                             b -> {
 
                                 data.toggle.flame = !data.toggle.flame;
 
                                 b.setMessage(
-                                        Component.literal("Flame: " + enabledDisabled(data.toggle.flame))
+                                        NFSConfigScreen.toggleLabel("nfs.toggle.flame", data.toggle.flame)
                                 );
                             }
                     ).bounds(0, 0, 90, 20).build();
 
             this.smokeButton =
                     net.minecraft.client.gui.components.Button.builder(
-                            Component.literal("Smoke: " + enabledDisabled(data.toggle.smoke)),
+                            NFSConfigScreen.toggleLabel("nfs.toggle.smoke", data.toggle.smoke),
                             b -> {
 
                                 data.toggle.smoke = !data.toggle.smoke;
 
                                 b.setMessage(
-                                        Component.literal("Smoke: " + enabledDisabled(data.toggle.smoke))
+                                        NFSConfigScreen.toggleLabel("nfs.toggle.smoke", data.toggle.smoke)
                                 );
                             }
                     ).bounds(0, 0, 90, 20).build();
         }
 
         @Override
-        public void extractContent(
-                final GuiGraphicsExtractor graphics,
-                final int mouseX,
-                final int mouseY,
-                final boolean hovered,
-                final float a
-        ) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 
-            int panelCenter = this.getWidth() / 2;
+            int panelCenter = this.getX() + this.getWidth() / 2;
+            int labelColumn = Math.max(this.getContentX(), panelCenter - 180);
+            int flameColumn = Math.min(panelCenter + 1, this.getX() + this.getWidth() - 181);
+            int smokeColumn = flameColumn + 91;
 
-            int labelColumn = panelCenter - 180;
-
-            int flameColumn = panelCenter + 1;
-
-            int smokeColumn = panelCenter + 92;
+            Font font = Minecraft.getInstance().font;
+            int labelWidth = flameColumn - labelColumn - 6;
+            Component label = data.label;
+            if (font.width(label) > labelWidth) {
+                String shortened = font.plainSubstrByWidth(label.getString(), labelWidth - font.width("…"));
+                label = Component.literal(shortened + "…");
+            }
 
             graphics.text(
-                    Minecraft.getInstance().font,
-                    Component.literal(data.label).getVisualOrderText(),
+                    font,
+                    label.getVisualOrderText(),
                     labelColumn,
                     this.getContentY() + 6,
                     0xFFFFFFFF,
@@ -130,19 +126,8 @@ public class NFSListWidget extends ContainerObjectSelectionList<NFSListWidget.En
                     this.getContentY()
             );
 
-            this.flameButton.extractRenderState(
-                    graphics,
-                    mouseX,
-                    mouseY,
-                    a
-            );
-
-            this.smokeButton.extractRenderState(
-                    graphics,
-                    mouseX,
-                    mouseY,
-                    a
-            );
+            this.flameButton.extractRenderState(graphics);
+            this.smokeButton.extractRenderState(graphics);
         }
 
         public List<? extends NarratableEntry> narratables() {

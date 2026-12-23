@@ -2,6 +2,7 @@ package com.sah.noflamesmoke.ui;
 
 import com.sah.noflamesmoke.config.ConfigManager;
 import com.sah.noflamesmoke.config.NFSConfig;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -20,22 +21,24 @@ public class NFSConfigScreen extends Screen {
     private final Screen parent;
     private NFSConfig cfgLocal;
 
-    private static String enabledDisabled(boolean enabled) {return enabled ? "ON" : "OFF";}
+    static Component toggleLabel(String key, boolean disabled) {
+        return Component.translatable(key, Component.translatable(disabled ? "nfs.off" : "nfs.on"));
+    }
 
     public NFSConfigScreen(Screen parent) {
-        super(Component.literal("No Flame & Smoke"));
+        super(Component.translatable("nfs.title"));
         this.parent = parent;
 
     }
 
     @Override
-    public void extractRenderState(
-            net.minecraft.client.gui.GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta
-    ) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void onClose() {
+        this.minecraft.gui.setScreen(this.parent);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         graphics.centeredText(
                 this.font,
@@ -53,10 +56,13 @@ public class NFSConfigScreen extends Screen {
         this.cfgLocal = copyOf(ConfigManager.get());
 
         int centerX = this.width / 2;
+        int globalButtonWidth = Math.min(150, (this.width - 36) / 2);
+        int footerButtonWidth = Math.min(150, (this.width - 36) / 3);
+        int footerCenterButtonX = centerX - footerButtonWidth / 2;
 
         this.allFlameButton = this.addRenderableWidget(
                 net.minecraft.client.gui.components.Button.builder(
-                        Component.literal("All Flames: " +enabledDisabled(!cfgLocal.disableAllFlames)),
+                        toggleLabel("nfs.toggle.all_flames", cfgLocal.disableAllFlames),
                         b -> {
 
                             cfgLocal.disableAllFlames =
@@ -69,16 +75,16 @@ public class NFSConfigScreen extends Screen {
                             this.rebuildWidgets();
                         }
                 ).bounds(
-                        centerX - 160,
+                        centerX - 10 - globalButtonWidth,
                         28,
-                        150,
+                        globalButtonWidth,
                         20
                 ).build()
         );
 
         this.allSmokeButton = this.addRenderableWidget(
                 net.minecraft.client.gui.components.Button.builder(
-                        Component.literal("All Smoke: " +enabledDisabled(!cfgLocal.disableAllSmoke)),
+                        toggleLabel("nfs.toggle.all_smoke", cfgLocal.disableAllSmoke),
                         b -> {
 
                             cfgLocal.disableAllSmoke =
@@ -93,13 +99,13 @@ public class NFSConfigScreen extends Screen {
                 ).bounds(
                         centerX + 10,
                         28,
-                        150,
+                        globalButtonWidth,
                         20
                 ).build()
         );
 
 
-        int listWidth = 760;
+        int listWidth = Math.min(this.width, 760);
 
         int listLeft = this.width / 2 - listWidth / 2;
 
@@ -127,7 +133,6 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "torch",
-                        "Torch",
                         getToggle("torch")
                 )
         );
@@ -135,7 +140,6 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "wall_torch",
-                        "Wall torch",
                         getToggle("wall_torch")
                 )
         );
@@ -143,7 +147,6 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "redstone_torch",
-                        "Redstone torch",
                         getToggle("redstone_torch")
                 )
         );
@@ -151,7 +154,6 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "wall_redstone_torch",
-                        "Wall redstone torch",
                         getToggle("wall_redstone_torch")
                 )
         );
@@ -159,7 +161,6 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "soul_torch",
-                        "Soul torch",
                         getToggle("soul_torch")
                 )
         );
@@ -167,47 +168,13 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "wall_soul_torch",
-                        "Wall soul torch",
                         getToggle("wall_soul_torch")
                 )
         );
 
         this.list.addEntry(
                 new NFSListWidget.EntryData(
-                        "candles",
-                        "Candles",
-                        getToggle("candles")
-                )
-        );
-
-        this.list.addEntry(
-                new NFSListWidget.EntryData(
-                        "furnace",
-                        "Furnace",
-                        getToggle("furnace")
-                )
-        );
-
-        this.list.addEntry(
-                new NFSListWidget.EntryData(
-                        "smoker",
-                        "Smoker",
-                        getToggle("smoker")
-                )
-        );
-
-        this.list.addEntry(
-                new NFSListWidget.EntryData(
-                        "blast_furnace",
-                        "Blast furnace",
-                        getToggle("blast_furnace")
-                )
-        );
-
-        this.list.addEntry(
-                new NFSListWidget.EntryData(
                         "copper_torch",
-                        "Copper torch",
                         getToggle("copper_torch")
                 )
         );
@@ -215,14 +182,41 @@ public class NFSConfigScreen extends Screen {
         this.list.addEntry(
                 new NFSListWidget.EntryData(
                         "wall_copper_torch",
-                        "Wall copper torch",
                         getToggle("wall_copper_torch")
+                )
+        );
+
+        this.list.addEntry(
+                new NFSListWidget.EntryData(
+                        "candles",
+                        getToggle("candles")
+                )
+        );
+
+        this.list.addEntry(
+                new NFSListWidget.EntryData(
+                        "furnace",
+                        getToggle("furnace")
+                )
+        );
+
+        this.list.addEntry(
+                new NFSListWidget.EntryData(
+                        "smoker",
+                        getToggle("smoker")
+                )
+        );
+
+        this.list.addEntry(
+                new NFSListWidget.EntryData(
+                        "blast_furnace",
+                        getToggle("blast_furnace")
                 )
         );
 
         this.restoreButton = this.addRenderableWidget(
                 net.minecraft.client.gui.components.Button.builder(
-                        Component.literal("Restore Vanilla"),
+                        Component.translatable("nfs.button.restore"),
                         b -> {
 
                             restoreVanillaLocal();
@@ -232,27 +226,27 @@ public class NFSConfigScreen extends Screen {
                             this.rebuildWidgets();
                         }
                 ).bounds(
-                        centerX - 235,
+                        footerCenterButtonX - footerButtonWidth - 10,
                         this.height - 30,
-                        150,
+                        footerButtonWidth,
                         20
                 ).build()
         );
         this.cancelButton = this.addRenderableWidget(
                 net.minecraft.client.gui.components.Button.builder(
-                        Component.literal("Cancel"),
+                        Component.translatable("gui.cancel"),
                         b -> this.onClose()
                 ).bounds(
-                        centerX - 75,
+                        footerCenterButtonX,
                         this.height - 30,
-                        150,
+                        footerButtonWidth,
                         20
                 ).build()
         );
 
         this.saveButton = this.addRenderableWidget(
                 net.minecraft.client.gui.components.Button.builder(
-                        Component.literal("Save & Quit"),
+                        Component.translatable("nfs.button.save"),
                         b -> {
 
                             ConfigManager.save(cfgLocal);
@@ -260,9 +254,9 @@ public class NFSConfigScreen extends Screen {
                             this.onClose();
                         }
                 ).bounds(
-                        centerX + 85,
+                        footerCenterButtonX + footerButtonWidth + 10,
                         this.height - 30,
-                        150,
+                        footerButtonWidth,
                         20
                 ).build()
         );

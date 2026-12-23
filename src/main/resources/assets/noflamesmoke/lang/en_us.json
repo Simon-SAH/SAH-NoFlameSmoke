@@ -13,5 +13,27 @@
   "text.autoconfig.noflamesmoke.category.master": "Main Settings",
   "text.autoconfig.noflamesmoke.category.particles": "Particles",
   "text.autoconfig.noflamesmoke.category.scope": "Scope",
-  "text.autoconfig.noflamesmoke.category.blocks": "Blocks"
+  "text.autoconfig.noflamesmoke.category.blocks": "Blocks",
+
+  "nfs.title": "No Flame & Smoke",
+  "nfs.button.restore": "Restore Vanilla",
+  "nfs.button.save": "Save & Quit",
+  "nfs.on": "ON",
+  "nfs.off": "OFF",
+  "nfs.toggle.all_flames": "All Flames: %s",
+  "nfs.toggle.all_smoke": "All Smoke: %s",
+  "nfs.toggle.flame": "Flame: %s",
+  "nfs.toggle.smoke": "Smoke: %s",
+  "nfs.block.torch": "Torch",
+  "nfs.block.wall_torch": "Wall torch",
+  "nfs.block.redstone_torch": "Redstone torch",
+  "nfs.block.wall_redstone_torch": "Wall redstone torch",
+  "nfs.block.soul_torch": "Soul torch",
+  "nfs.block.wall_soul_torch": "Wall soul torch",
+  "nfs.block.copper_torch": "Copper torch",
+  "nfs.block.wall_copper_torch": "Wall copper torch",
+  "nfs.block.candles": "Candles",
+  "nfs.block.furnace": "Furnace",
+  "nfs.block.smoker": "Smoker",
+  "nfs.block.blast_furnace": "Blast furnace"
 }

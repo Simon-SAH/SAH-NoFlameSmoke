@@ -1,7 +1,7 @@
 # No Flame & Smoke
 
-**Version:** 1.2.2
-**Minecraft:** 26.1.2 – 26.3
+**Version:** 1.2.3
+**Minecraft:** 26.4.1
 **Loader:** Fabric
 **Environment:** Client-side
 **License:** MIT
@@ -42,20 +42,16 @@ No Flame & Smoke lets you independently hide flame and smoke particles from sele
 
 ## Supported Minecraft versions
 
-The same No Flame & Smoke 1.2.2 JAR supports:
-
-* Minecraft 26.1.2
-* Minecraft 26.2
-* Minecraft 26.3
+Version 1.2.3 supports Minecraft 26.4.1. Use version 1.2.2 for Minecraft 26.1.2, 26.2, and 26.3.
 
 ## Installation
 
 1. Install Fabric Loader for a supported Minecraft version.
-2. Place `noflamesmoke-1.2.2.jar` in your `.minecraft/mods/` folder.
+2. Place `noflamesmoke-1.2.3.jar` in your `.minecraft/mods/` folder.
 3. Install Mod Menu if you want to access the configuration screen directly from the Mods menu.
-- Fabric Loader 0.19.3 or newer
+- Fabric Loader 0.20.1 or newer
 - Fabric API
-- Mod Menu (optional, for in-game configuration)
+- Mod Menu 22.0.0-rc.3 or newer (optional, for in-game configuration)
 ## Configuration
 
 ### In game

@@ -9,8 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Planned
 - Optional “Compact Mode” for the config screen.
-- Localization support (Polish / English auto-detect).
 - Minor visual polish pass for Mod Menu description.
+---
+
+## [1.2.3]
+
+* Localized the Mod Menu description and configuration screen in Polish.
+* Grouped both copper torch variants with the other torches in the config screen.
+* Updated the mod icon and removed the extra credits heading for NFS in Mod Menu.
+* Ported the configuration screen to the Minecraft 26.4.1 GUI API.
+* Updated to Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, and Mod Menu 22.0.0-rc.3.
+* Use No Flame & Smoke 1.2.2 for Minecraft 26.1.2, 26.2, and 26.3.
+
 ---
 
 ## [1.2.2] - 2026-09-24

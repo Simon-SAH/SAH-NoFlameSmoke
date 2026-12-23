@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'net.fabricmc.fabric-loom' version '1.17.12'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
 group = project.maven_group
@@ -25,7 +25,7 @@ dependencies {
 
     // na razie możesz zostawić lub zakomentować:
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    implementation "com.terraformersmc:modmenu:20.0.0-beta.4"
+    implementation "com.terraformersmc:modmenu:22.0.0-rc.3"
 
 }
 

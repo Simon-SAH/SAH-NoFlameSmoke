@@ -10,10 +10,20 @@ zgodny z zasadami [Semantic Versioning](https://semver.org/lang/pl/spec/v2.0.0.h
 ### Planowane
 
 - Opcjonalny tryb „Compact Mode” dla ekranu konfiguracji.
-- Wsparcie dla lokalizacji (automatyczne wykrywanie polski / angielski).
 - Drobne poprawki wizualne w opisie moda w Mod Menu.
 
 ---
+## [1.2.3]
+
+* Dodano polski opis w Mod Menu i polskie napisy na ekranie konfiguracji.
+* Przeniesiono oba warianty miedzianej pochodni do pozostałych pochodni na ekranie konfiguracji.
+* Zmieniono ikonę moda i usunięto nadmiarowy nagłówek nad autorami NFS w Mod Menu.
+* Dostosowano ekran konfiguracji do API interfejsu Minecraft 26.4.1.
+* Zaktualizowano Fabric Loader do 0.20.1, Fabric API do 0.170.1+26.4.1 i Mod Menu do 22.0.0-rc.3.
+* Dla Minecraft 26.1.2, 26.2 i 26.3 dostępna jest wersja No Flame & Smoke 1.2.2.
+
+---
+
 ## [1.2.2] - 2026-09-24
 
 ### Zaktualizowano
